@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODE HTML | Yapay Zeka Destekli HTML Eğitim Platformu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        devBg: '#0b0f19',
+                        devCard: '#111827',
+                        devBorder: '#1f2937',
+                        devCyan: '#06b6d4',
+                        devEmerald: '#10b981',
+                        devPurple: '#8b5cf6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #e5e7eb;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+                linear-gradient(to right, rgba(31, 41, 55, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(31, 41, 55, 0.25) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 28px rgba(6, 182, 212, 0.45);
+        }
+
+        .glow-btn {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 38px rgba(16, 185, 129, 0.55);
+            transform: translateY(-2px);
+        }
+
+        .code-editor {
+            tab-size: 2;
+            font-variant-ligatures: none;
+        }
+
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(6, 182, 212, 0.4); }
+            50% { border-color: rgba(16, 185, 129, 0.8); }
+        }
+        .ai-badge-pulse {
+            animation: pulse-border 3s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- ÜST BAR -->
+    <header id="persistent-header" class="hidden sticky top-0 z-40 w-full bg-[#0b0f19]/90 backdrop-blur-md border-b border-gray-800 px-4 sm:px-8 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <button onclick="returnToHome()" title="Ana Sayfaya Dön" class="group flex items-center gap-2.5 text-left focus:outline-none cursor-pointer">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-gray-950 font-mono font-extrabold text-sm shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                    &lt;/&gt;
+                </div>
+                <span class="font-mono font-extrabold text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
+                    CODE HTML
+                </span>
+            </button>
+
+            <div class="flex items-center gap-3 sm:gap-5">
+                <div id="header-progress-container" class="hidden sm:flex items-center gap-3 bg-gray-900/90 border border-gray-800 px-3.5 py-1.5 rounded-xl">
+                    <span class="text-xs font-mono text-gray-400">İlerleme:</span>
+                    <div class="w-28 h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div id="header-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <span id="header-progress-text" class="text-xs font-mono font-bold text-cyan-400">0/6</span>
+                </div>
+
+                <button onclick="openPlayground()" class="text-xs sm:text-sm font-mono bg-emerald-950/70 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-500/40 px-3 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-code text-emerald-400"></i>
+                    <span>Kendin Yap</span>
+                </button>
+
+                <button onclick="showCurriculumModal()" class="text-xs sm:text-sm font-mono bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-700 px-3 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-list-check text-cyan-400"></i>
+                    <span class="hidden md:inline">Konular</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ANA İÇERİK ALANI -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 sm:px-6 py-8 w-full max-w-7xl mx-auto">
+
+        <!-- 1. ANA SAYFA -->
+        <section id="screen-landing" class="relative w-full flex flex-col items-center justify-center text-center my-auto py-12">
+            <div class="w-full flex flex-wrap justify-end items-center gap-2.5 mb-4 sm:mb-0 sm:absolute sm:top-0 sm:right-0">
+                <button onclick="openAdminAuthModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900/90 hover:bg-gray-800 border border-gray-700/80 hover:border-cyan-500/50 text-gray-300 hover:text-cyan-300 font-mono text-xs sm:text-sm transition cursor-pointer shadow-lg">
+                    <i class="fa-solid fa-lock text-amber-400"></i>
+                    <span>Yönetici Paneli</span>
+                </button>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gray-900/90 border border-cyan-500/30 text-cyan-400 font-mono text-xs sm:text-sm mb-6 ai-badge-pulse">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>İnteraktif &amp; Uyarlanabilir Kodlama Akademisi</span>
+            </div>
+
+            <h1 class="font-mono font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tighter mb-6 select-none">
+                <span class="text-gray-600">&lt;</span><span class="bg-gradient-to-r from-cyan-400 via-emerald-300 to-purple-400 bg-clip-text text-transparent glow-text">CODE HTML</span><span class="text-gray-600">/&gt;</span>
+            </h1>
+
+            <p class="max-w-2xl text-gray-400 text-base sm:text-lg md:text-xl mb-10 leading-relaxed font-normal">
+                Adım adım HTML öğren, her dersten sonra yapay zeka destekli sorularla kendini test et ve final sınavında kendi web siteni kodlayarak mezun ol.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="startLearning()" class="glow-btn group relative inline-flex items-center gap-3 px-10 py-4 sm:px-12 sm:py-5 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-extrabold text-xl sm:text-2xl tracking-wide cursor-pointer">
+                    <span>Öğren</span>
+                    <i class="fa-solid fa-terminal text-lg sm:text-xl group-hover:translate-x-1 transition-transform"></i>
+                </button>
+
+                <button onclick="openPlayground()" class="group relative inline-flex items-center gap-3 px-8 py-4 sm:px-10 sm:py-5 rounded-2xl bg-gray-900/95 hover:bg-gray-800 border-2 border-purple-500/60 hover:border-purple-400 text-purple-200 font-extrabold text-xl sm:text-2xl tracking-wide cursor-pointer shadow-xl transition-all">
+                    <i class="fa-solid fa-laptop-code text-purple-400"></i>
+                    <span>Kendin Yap</span>
+                </button>
+            </div>
+
+            <div class="mt-14 w-full max-w-xl bg-[#0d1322] border border-gray-800/90 rounded-2xl p-4 sm:p-5 text-left font-mono text-xs sm:text-sm text-gray-400 shadow-2xl">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-800">
+                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                    <span class="ml-2 text-xs text-gray-500">index.html — Canlı Öğrenme Ortamı</span>
+                </div>
+                <p><span class="text-purple-400">&lt;!DOCTYPE html&gt;</span></p>
+                <p><span class="text-cyan-400">&lt;html</span> <span class="text-emerald-400">lang</span>=<span class="text-amber-300">"tr"</span><span class="text-cyan-400">&gt;</span></p>
+                <p class="pl-4"><span class="text-cyan-400">&lt;body&gt;</span></p>
+                <p class="pl-8"><span class="text-cyan-400">&lt;h1&gt;</span><span class="text-gray-200">Web Geliştirme Yolculuğun Başlıyor!</span><span class="text-cyan-400">&lt;/h1&gt;</span></p>
+                <p class="pl-4"><span class="text-cyan-400">&lt;/body&gt;</span></p>
+                <p><span class="text-cyan-400">&lt;/html&gt;</span></p>
+            </div>
+        </section>
+
+        <!-- 2. KONU HARİTASI EKRANI -->
+        <section id="screen-roadmap" class="hidden w-full max-w-4xl my-auto">
+            <div class="bg-[#111827]/95 border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-6 mb-6">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-wider text-cyan-400 bg-cyan-950/60 border border-cyan-800/50 px-3 py-1 rounded-lg">Müfredat &amp; Yol Haritası</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">HTML Eğitim Konuları</h2>
+                        <p class="text-gray-400 text-sm mt-1">Her adımda önce konuyu öğrenecek, ardından AI sorusunu çözerek ilerleyeceksin.</p>
+                    </div>
+                    <button onclick="beginFirstLesson()" class="glow-btn inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-bold text-base shrink-0 cursor-pointer">
+                        <span>İlerle &amp; Başla</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <div id="roadmap-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                <div class="mt-6 p-4 rounded-xl bg-purple-950/30 border border-purple-800/40 flex items-center gap-3 text-sm text-purple-200">
+                    <i class="fa-solid fa-graduation-cap text-purple-400 text-xl"></i>
+                    <span>Tüm konular tamamlandığında <strong>Genel Sınav</strong> açılacak ve öğrendiğin etiketlerle gerçek bir web sitesi tasarlayacaksın!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ÖĞRENME VE SORU EKRANI -->
+        <section id="screen-lesson" class="hidden w-full max-w-5xl my-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span id="lesson-badge" class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-bold">
+                        ADIM 1 / 6
+                    </span>
+                    <span id="mode-badge" class="px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold">
+                        <i class="fa-solid fa-book-open mr-1"></i> KONU ANLATIMI
+                    </span>
+                </div>
+                <div id="retry-warning-badge" class="hidden px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs">
+                    <i class="fa-solid fa-rotate-right mr-1"></i> Konu Tekrar Modu Aktif
+                </div>
+            </div>
+
+            <div id="view-study" class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <h2 id="study-title" class="text-2xl sm:text-3xl font-extrabold text-white mb-3"></h2>
+                <p id="study-desc" class="text-gray-300 text-base sm:text-lg leading-relaxed mb-6"></p>
+
+                <div id="study-points" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-8">
+                    <div class="bg-[#090d16] border border-gray-800 rounded-xl overflow-hidden flex flex-col">
+                        <div class="bg-gray-900/90 px-4 py-2.5 border-b border-gray-800 flex items-center justify-between">
+                            <span class="text-xs font-mono text-cyan-400"><i class="fa-solid fa-code mr-1.5"></i>Örnek HTML Kodu</span>
+                            <button onclick="copyExampleCode()" class="text-xs font-mono text-gray-400 hover:text-white transition cursor-pointer">
+                                <i class="fa-regular fa-copy mr-1"></i>Kopyala
+                            </button>
+                        </div>
+                        <pre id="study-code" class="p-4 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed flex-grow"></pre>
+                    </div>
+
+                    <div class="bg-[#090d16] border border-gray-800 rounded-xl overflow-hidden flex flex-col">
+                        <div class="bg-gray-900/90 px-4 py-2.5 border-b border-gray-800 flex items-center justify-between">
+                            <span class="text-xs font-mono text-purple-400"><i class="fa-solid fa-desktop mr-1.5"></i>Tarayıcı Önizlemesi</span>
+                            <span class="text-[11px] font-mono text-gray-500">Canlı Render</span>
+                        </div>
+                        <div class="bg-white text-gray-900 p-4 flex-grow min-h-[160px] overflow-auto">
+                            <iframe id="study-preview-frame" title="Ders Önizleme" class="w-full h-full min-h-[150px] border-0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-gray-800">
+                    <span class="text-xs sm:text-sm text-gray-400 font-mono">
+                        <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> Hazırsan soruya geçelim!
+                    </span>
+                    <button onclick="handleAdvanceFromStudy()" class="glow-btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-bold text-base sm:text-lg cursor-pointer">
+                        <span>İlerle</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="view-quiz" class="hidden bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-mono text-xs">
+                        <i class="fa-solid fa-robot"></i>
+                        <span id="quiz-source-label">Gemini AI Bilgi Kontrolü</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 ml-auto">
+                        <span class="px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-[11px] sm:text-xs font-semibold">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i>AI tarafından hazırlanmıştır hata olabilir
+                        </span>
+                        <span id="quiz-attempt-badge" class="text-xs font-mono text-gray-400">Soru #1</span>
+                    </div>
+                </div>
+
+                <div id="quiz-loading" class="hidden py-12 flex flex-col items-center justify-center text-center">
+                    <div class="w-12 h-12 border-4 border-cyan-500/30 border-t-cyan-400 rounded-full animate-spin mb-4"></div>
+                    <p id="quiz-loading-text" class="font-mono text-cyan-300 text-sm sm:text-base">Gemini AI konuya uygun yeni bir soru hazırlıyor...</p>
+                </div>
+
+                <div id="quiz-error-box" class="hidden py-8 px-5 rounded-xl bg-rose-950/40 border border-rose-500/50 text-center space-y-4">
+                    <div class="text-rose-300 font-bold text-base sm:text-lg">
+                        <i class="fa-solid fa-circle-exclamation mr-2"></i>Yapay Zeka Bağlantısı Kurulamadı
+                    </div>
+                    <p id="quiz-error-detail" class="text-xs sm:text-sm text-rose-200 font-mono max-w-xl mx-auto"></p>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="handleAdvanceFromStudy()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-mono text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i>AI'a Tekrar İstek Gönder
+                        </button>
+                        <button onclick="openAdminAuthModal()" class="px-5 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-amber-300 border border-amber-500/40 font-mono text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-key mr-1.5"></i>Yönetici Panelinden API Key Kontrol Et
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-content">
+                    <h3 id="quiz-question" class="text-xl sm:text-2xl font-bold text-white mb-4 leading-snug"></h3>
+                    <pre id="quiz-code-snippet" class="hidden mb-5 p-4 rounded-xl bg-[#090d16] border border-gray-800 font-mono text-xs sm:text-sm text-cyan-300 overflow-x-auto"></pre>
+                    <div id="quiz-options" class="space-y-3 mb-6"></div>
+                    <div id="quiz-feedback" class="hidden mb-6 p-4 rounded-xl border text-sm sm:text-base leading-relaxed"></div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-gray-800">
+                        <button id="btn-submit-answer" onclick="submitQuizAnswer()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold transition cursor-pointer">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>Cevabı Kontrol Et</span>
+                        </button>
+
+                        <button id="btn-quiz-next" onclick="handleAdvanceFromQuiz()" class="hidden glow-btn ml-auto inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-bold text-base sm:text-lg cursor-pointer">
+                            <span id="btn-quiz-next-text">İlerle</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GENEL SINAV EKRANI -->
+        <section id="screen-exam" class="hidden w-full my-auto">
+            <div class="bg-[#111827] border border-gray-800 rounded-2xl p-5 sm:p-7 shadow-2xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-gray-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold mb-2">
+                            <i class="fa-solid fa-trophy"></i> FİNAL PROJESİ — GENEL SINAV
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Kendi Web Siteni Tasarla!</h2>
+                        <p class="text-gray-300 text-sm sm:text-base mt-1">
+                            Öğrendiğin tüm HTML komutlarını kullanarak aşağıda istenen bölümleri içeren eksiksiz bir web sayfası kodla. Yapay zeka kodunu inceleyip onayladığında mezun olacaksın!
+                        </p>
+                    </div>
+
+                    <button onclick="insertStarterTemplate()" class="shrink-0 self-start lg:self-center text-xs font-mono bg-gray-900 hover:bg-gray-800 text-cyan-400 border border-cyan-800/50 px-3.5 py-2.5 rounded-xl transition cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i>Temel İskeleti Ekle
+                    </button>
+                </div>
+
+                <div class="bg-[#0b0f19] border border-gray-800 rounded-xl p-4 mb-5">
+                    <h3 class="text-xs font-mono uppercase tracking-wider text-cyan-400 mb-3">
+                        <i class="fa-solid fa-clipboard-check mr-1.5"></i>Web Sitenizde Bulunması Gereken Komutlar:
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs sm:text-sm text-gray-300 font-mono">
+                        <div class="flex items-center gap-2 bg-gray-900/70 px-3 py-2 rounded-lg border border-gray-800">
+                            <span class="text-emerald-400 font-bold">1.</span> Ana Başlık (<code class="text-cyan-300">&lt;h1&gt;</code>) ve Alt Başlık (<code class="text-cyan-300">&lt;h2&gt;</code>)
+                        </div>
+                        <div class="flex items-center gap-2 bg-gray-900/70 px-3 py-2 rounded-lg border border-gray-800">
+                            <span class="text-emerald-400 font-bold">2.</span> Tanıtım Paragrafı (<code class="text-cyan-300">&lt;p&gt;</code>)
+                        </div>
+                        <div class="flex items-center gap-2 bg-gray-900/70 px-3 py-2 rounded-lg border border-gray-800">
+                            <span class="text-emerald-400 font-bold">3.</span> Bağlantı (<code class="text-cyan-300">&lt;a&gt;</code>) ve Görsel (<code class="text-cyan-300">&lt;img&gt;</code>)
+                        </div>
+                        <div class="flex items-center gap-2 bg-gray-900/70 px-3 py-2 rounded-lg border border-gray-800">
+                            <span class="text-emerald-400 font-bold">4.</span> Liste Yapısı (<code class="text-cyan-300">&lt;ul&gt;</code> / <code class="text-cyan-300">&lt;li&gt;</code>)
+                        </div>
+                        <div class="flex items-center gap-2 bg-gray-900/70 px-3 py-2 rounded-lg border border-gray-800">
+                            <span class="text-emerald-400 font-bold">5.</span> İletişim Formu (<code class="text-cyan-300">&lt;form&gt;</code>, <code class="text-cyan-300">&lt;input&gt;</code>, <code class="text-cyan-300">&lt;button&gt;</code>)
+                        </div>
+                        <div class="flex items-center gap-2 bg-gray-900/70 px-3 py-2 rounded-lg border border-gray-800">
+                            <span class="text-emerald-400 font-bold">6.</span> Semantik Etiket (<code class="text-cyan-300">&lt;header&gt;</code>, <code class="text-cyan-300">&lt;main&gt;</code> veya <code class="text-cyan-300">&lt;footer&gt;</code>)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                    <div class="flex flex-col bg-[#090d16] border border-gray-800 rounded-xl overflow-hidden h-[380px] sm:h-[430px]">
+                        <div class="bg-gray-900 px-4 py-2.5 border-b border-gray-800 flex items-center justify-between">
+                            <span class="text-xs font-mono text-cyan-400 font-semibold">
+                                <i class="fa-solid fa-file-code mr-1.5"></i>proje.html (Kod Editörü)
+                            </span>
+                            <span class="text-[11px] font-mono text-gray-500">Otomatik Önizleme Aktif</span>
+                        </div>
+                        <textarea id="exam-code-editor" oninput="updateExamPreview()" spellcheck="false" placeholder="<!DOCTYPE html>&#10;<html lang='tr'>&#10;<body>&#10;  <!-- Web siteni buraya kodla... -->&#10;</body>&#10;</html>" class="code-editor w-full flex-grow bg-[#090d16] text-emerald-300 font-mono text-xs sm:text-sm p-4 focus:outline-none resize-none leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="flex flex-col bg-[#090d16] border border-gray-800 rounded-xl overflow-hidden h-[380px] sm:h-[430px]">
+                        <div class="bg-gray-900 px-4 py-2.5 border-b border-gray-800 flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                <span class="ml-2 text-xs font-mono text-gray-300">Canlı Web Sitesi Önizlemesi</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-emerald-400">localhost:3000</span>
+                        </div>
+                        <div class="bg-white flex-grow w-full h-full">
+                            <iframe id="exam-preview-frame" title="Sınav Canlı Önizleme" class="w-full h-full border-0"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="exam-ai-feedback" class="hidden mb-5 p-4 sm:p-5 rounded-xl border text-sm sm:text-base leading-relaxed"></div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-gray-800">
+                    <p class="text-xs text-gray-400 font-mono">
+                        <i class="fa-solid fa-shield-halved text-cyan-400 mr-1"></i> Kodunuz Gemini AI tarafından semantik ve yapısal olarak doğrulanacaktır.
+                    </p>
+                    <button id="btn-verify-exam" onclick="verifyExamWithAI()" class="glow-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-500 text-gray-950 font-extrabold text-base sm:text-lg cursor-pointer">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>Yapay Zeka ile Doğrula</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. YÖNETİCİ PANELİ EKRANI -->
+        <section id="screen-admin" class="hidden w-full max-w-5xl my-auto">
+            <div class="bg-[#111827] border border-gray-800 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-6 mb-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold mb-2">
+                            <i class="fa-solid fa-shield-halved"></i> YÖNETİCİ KONTROL MERKEZİ
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Soru &amp; Cevap Anahtarı Yönetimi</h2>
+                        <p class="text-gray-400 text-sm mt-1">
+                            Gemini AI tarafından üretilen soruları görüntüleyebilir, doğru cevaplarını anında değiştirebilirsiniz.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button onclick="openApiKeyModal()" class="px-4 py-2.5 rounded-xl bg-purple-950/60 hover:bg-purple-900/70 border border-purple-500/50 text-purple-200 font-mono text-xs font-bold transition cursor-pointer">
+                            <i class="fa-solid fa-key mr-1.5 text-amber-300"></i>Bağlantı Anahtarı Ekle / Düzenle
+                        </button>
+                        <button onclick="resetAdminQuestionsToDefault()" class="px-4 py-2.5 rounded-xl bg-gray-900 hover:bg-rose-950/50 border border-gray-700 hover:border-rose-500/50 text-gray-300 hover:text-rose-300 font-mono text-xs transition cursor-pointer">
+                            <i class="fa-solid fa-rotate-left mr-1.5"></i>Soru Listesini Temizle
+                        </button>
+                        <button onclick="returnToHome()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-bold text-sm transition cursor-pointer shadow-lg">
+                            <i class="fa-solid fa-house mr-1.5"></i>Ana Sayfaya Dön
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-5 p-4 rounded-xl bg-[#0b0f19] border border-purple-500/30 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 font-mono text-xs sm:text-sm">
+                        <i class="fa-solid fa-microchip text-purple-400"></i>
+                        <span class="text-gray-400">Aktif Bağlantı Anahtarı:</span>
+                        <span id="admin-apikey-status" class="font-bold text-rose-400">Eksik! (Anahtar olmadan AI çalışmaz)</span>
+                    </div>
+                    <button onclick="openApiKeyModal()" class="text-xs font-mono text-cyan-400 hover:underline cursor-pointer">
+                        Anahtarı Ekle veya Değiştir &rarr;
+                    </button>
+                </div>
+
+                <div id="admin-toast" class="hidden mb-5 p-3.5 rounded-xl border border-emerald-500/50 bg-emerald-950/40 text-emerald-200 text-sm font-mono flex items-center justify-between">
+                    <span id="admin-toast-text"></span>
+                    <button onclick="document.getElementById('admin-toast').classList.add('hidden')" class="text-emerald-300 hover:text-white cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="admin-questions-list" class="space-y-4 max-h-[65vh] overflow-y-auto pr-1"></div>
+            </div>
+        </section>
+
+        <!-- 6. KENDİN YAP EKRANI -->
+        <section id="screen-playground" class="hidden w-full my-auto">
+            <div class="bg-[#111827] border border-gray-800 rounded-2xl p-5 sm:p-7 shadow-2xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-purple-500/15 border border-purple-500/40 text-purple-300 font-mono text-xs font-bold mb-1.5">
+                            <i class="fa-solid fa-laptop-code"></i> SERBEST KODLAMA ALANI
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Kendin Yap — Canlı HTML Editörü</h2>
+                        <p class="text-gray-400 text-xs sm:text-sm mt-1">
+                            Yukarıdaki alana HTML kodlarını yaz; alttaki canlı web tarayıcısı penceresinde sonucunu anında gör.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button onclick="runPlaygroundWithAI()" id="btn-run-playground" class="glow-btn px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-extrabold text-xs sm:text-sm transition cursor-pointer inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-play"></i>
+                            <span>AI Doğrula ve Çalıştır</span>
+                        </button>
+                        <button onclick="clearPlaygroundCode()" class="px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-rose-950/50 text-gray-300 hover:text-rose-300 border border-gray-700 font-mono text-xs transition cursor-pointer">
+                            <i class="fa-solid fa-eraser mr-1.5"></i>Temizle
+                        </button>
+                        <button onclick="returnToHome()" class="px-4 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs sm:text-sm transition cursor-pointer">
+                            <i class="fa-solid fa-house mr-1.5"></i>Ana Sayfa
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col bg-[#090d16] border border-gray-800 rounded-xl overflow-hidden">
+                    <div class="bg-gray-900 px-4 py-2.5 border-b border-gray-800 flex items-center justify-between">
+                        <span class="text-xs font-mono text-cyan-400 font-semibold">
+                            <i class="fa-solid fa-code mr-1.5"></i>index.html — HTML Kod Editörü
+                        </span>
+                        <span class="text-[11px] font-mono text-purple-400">AI Kod Doğrulama Zorunlu</span>
+                    </div>
+                    <textarea id="playground-code-editor" oninput="handlePlaygroundInput()" spellcheck="false" placeholder="HTML kodlarınızı buraya yazın..." class="code-editor w-full h-56 sm:h-64 bg-[#090d16] text-emerald-300 font-mono text-xs sm:text-sm p-4 focus:outline-none resize-y leading-relaxed"></textarea>
+                </div>
+
+                <div id="playground-ai-status" class="hidden p-4 rounded-xl border text-xs sm:text-sm font-mono leading-relaxed"></div>
+
+                <div class="flex flex-col bg-[#090d16] border border-gray-800 rounded-xl overflow-hidden shadow-inner">
+                    <div class="bg-gray-900 px-4 py-2.5 border-b border-gray-800 flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        </div>
+                        <div class="flex-grow bg-[#0b0f19] border border-gray-700/80 rounded-lg px-3 py-1 text-xs font-mono text-gray-300 flex items-center gap-2">
+                            <i class="fa-solid fa-globe text-cyan-400"></i>
+                            <span>https://canli-tarayici.codehtml.local/index.html</span>
+                        </div>
+                        <button onclick="runPlaygroundWithAI()" class="text-xs font-mono text-gray-400 hover:text-white px-2 py-1 rounded bg-gray-800 cursor-pointer" title="AI ile Yeniden Doğrula ve Çalıştır">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                    <div class="bg-[#0b0f19] w-full h-72 sm:h-80 relative">
+                        <iframe id="playground-preview-frame" title="Kendin Yap Web Tarayıcısı" class="w-full h-full border-0"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BAĞLANTI ANAHTARI MODALI -->
+    <div id="apikey-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#111827] border border-gray-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-4 mb-5">
+                <h3 class="text-lg font-bold text-white font-mono flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles text-purple-400"></i>
+                    <span>Gemini API Key Ayarı</span>
+                </h3>
+                <button onclick="closeApiKeyModal()" class="text-gray-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveUserApiKey(event)" class="space-y-4">
+                <div>
+                    <label for="gemini-apikey-input" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">
+                        Google Gemini API Anahtarınız
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="gemini-apikey-input" placeholder="AIzaSy..." autocomplete="off" class="w-full px-4 py-3 pr-11 rounded-xl bg-[#0b0f19] border border-gray-700 focus:border-purple-400 text-white font-mono text-sm focus:outline-none">
+                        <button type="button" onclick="toggleApiKeyVisibility()" title="Göster / Gizle" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white cursor-pointer">
+                            <i id="apikey-eye-icon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-gray-400 mt-2 leading-relaxed">
+                        Anahtarınız yalnızca tarayıcınızda (<code class="text-cyan-400">localStorage</code>) saklanır ve kod dosyasında açık tutulmaz. Soru üretimi, kod kontrolü ve genel sınav değerlendirmesi için kullanılır.
+                    </p>
+                </div>
+
+                <div id="apikey-status-msg" class="hidden p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/50 text-emerald-300 text-xs font-mono">
+                    <i class="fa-solid fa-circle-check mr-1.5"></i>API Key başarıyla kaydedildi!
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="clearUserApiKey()" class="px-3.5 py-2.5 rounded-xl bg-gray-900 hover:bg-rose-950/50 border border-gray-700 hover:border-rose-500/50 text-gray-400 hover:text-rose-300 text-xs font-mono cursor-pointer">
+                        Temizle
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeApiKeyModal()" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-semibold cursor-pointer">
+                            Kapat
+                        </button>
+                        <button type="submit" id="btn-save-apikey" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 text-gray-950 font-bold text-sm cursor-pointer inline-flex items-center gap-2">
+                            <span>Doğrula ve Kaydet</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- YÖNETİCİ ŞİFRE MODALI (Şifre: 88) -->
+    <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#111827] border border-gray-700 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-4 mb-5">
+                <h3 class="text-lg font-bold text-white font-mono flex items-center gap-2">
+                    <i class="fa-solid fa-key text-amber-400"></i>
+                    <span>Yönetici Girişi</span>
+                </h3>
+                <button onclick="closeAdminAuthModal()" class="text-gray-400 hover:text-white p-1.5 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+                <div>
+                    <label for="admin-password-input" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">
+                        Yönetici Şifresini Girin
+                    </label>
+                    <input type="password" id="admin-password-input" placeholder="Şifre..." autocomplete="off" class="w-full px-4 py-3 rounded-xl bg-[#0b0f19] border border-gray-700 focus:border-cyan-400 text-white font-mono text-base focus:outline-none">
+                </div>
+
+                <div id="admin-auth-error" class="hidden p-3 rounded-xl bg-rose-950/40 border border-rose-500/50 text-rose-300 text-xs font-mono">
+                    <i class="fa-solid fa-circle-xmark mr-1.5"></i>Hatalı şifre! Lütfen tekrar deneyin.
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAdminAuthModal()" class="px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-sm font-semibold cursor-pointer">
+                        İptal
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-gray-950 font-bold text-sm cursor-pointer">
+                        Giriş Yap
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- KONULAR MODALI -->
+    <div id="curriculum-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#111827] border border-gray-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-4 mb-4">
+                <h3 class="text-xl font-bold text-white font-mono"><i class="fa-solid fa-map text-cyan-400 mr-2"></i>Eğitim Müfredatı</h3>
+                <button onclick="closeCurriculumModal()" class="text-gray-400 hover:text-white p-2 rounded-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div id="modal-roadmap-list" class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+            <div class="mt-5 pt-4 border-t border-gray-800 flex justify-between items-center">
+                <button onclick="jumpToExamForTesting()" class="text-xs font-mono text-amber-400 hover:underline cursor-pointer">
+                    <i class="fa-solid fa-bolt mr-1"></i>Direkt Genel Sınava Geç
+                </button>
+                <button onclick="closeCurriculumModal()" class="px-5 py-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-white text-sm font-semibold cursor-pointer">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALT BÖLÜM -->
+    <footer class="w-full bg-gradient-to-r from-indigo-950 via-purple-900 to-fuchsia-950 border-t border-purple-500/40 py-3.5 px-4 shadow-[0_-4px_25px_rgba(139,92,246,0.25)] z-30">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2.5 text-center">
+            <i class="fa-solid fa-sparkles text-amber-300 animate-pulse"></i>
+            <span class="font-mono font-bold tracking-wider text-sm sm:text-base text-white uppercase">
+                Gemini AI Destekli
+            </span>
+            <i class="fa-solid fa-microchip text-cyan-300"></i>
+        </div>
+    </footer>
+
+    <script>
+        const sbb = "88";
+        const ADMIN_PASSWORD = sbb;
+        const abb = "AQ.Ab8RN6Ld3o1olakKJxYN6HubspBGcx9j47aoDHvHfMPu5onDOA";
+        const pasword = abb;
+        const DEFAULT_AI_GATEWAY_KEY = pasword;
+        const STORAGE_QUESTION_BANK_KEY = "code_html_question_bank_v2";
+        const STORAGE_PROGRESS_KEY = "code_html_user_progress_v2";
+        const STORAGE_API_KEY = "code_html_ai_gateway_key_v2";
+        const GEMINI_ENDPOINT_BASE = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=";
+
+        const CURRICULUM = [
+            {
+                id: "html_basics",
+                title: "1. HTML Temel İskeleti",
+                icon: "fa-file-code",
+                description: "Her web sayfası belirli bir temel iskelet üzerine kurulur. Tarayıcıya belgenin HTML5 olduğunu bildiren <!DOCTYPE html> ve ana kapsayıcı etiketleri öğrenelim.",
+                points: [
+                    "<!DOCTYPE html> belgenin HTML5 standardında olduğunu belirtir.",
+                    "<html> etiketi tüm sayfa içeriğini kapsayan kök etikettir.",
+                    "<head> bölümünde sayfa başlığı (<title>) ve karakter seti yer alır.",
+                    "<body> etiketi kullanıcının ekranda gördüğü tüm içerikleri barındırır."
+                ],
+                exampleCode: "<!DOCTYPE html>\n<html lang=\"tr\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>İlk Sayfam</title>\n</head>\n<body>\n  Merhaba Dünya!\n</body>\n</html>"
+            },
+            {
+                id: "headings_paragraphs",
+                title: "2. Başlıklar ve Paragraflar",
+                icon: "fa-heading",
+                description: "Web sayfalarında metin hiyerarşisi oluşturmak için <h1>'den <h6>'ya kadar başlık etiketleri ve düz metin blokları için <p> etiketi kullanılır.",
+                points: [
+                    "<h1> en büyük ve en önemli ana başlıktır (sayfada genelde 1 kez kullanılır).",
+                    "<h2> ve <h3> alt başlıklar oluşturmak için kullanılır.",
+                    "<p> etiketi paragrafları tanımlar ve otomatik alt boşluk bırakır.",
+                    "<strong> metni kalınlaştırarak önem vurgusu yapar, <em> italik yapar."
+                ],
+                exampleCode: "<h1>Ana Sayfa Başlığı</h1>\n<h2>Alt Bölüm Başlığı</h2>\n<p>Bu bir <strong>önemli</strong> HTML paragrafıdır.</p>"
+            },
+            {
+                id: "links_images",
+                title: "3. Bağlantılar (Link) ve Görseller",
+                icon: "fa-link",
+                description: "Sayfalar arası geçiş yapmak için <a> etiketi, sayfaya resim eklemek için ise kapanış etiketi olmayan <img> etiketi kullanılır.",
+                points: [
+                    "<a href='adres'> metne tıklanabilir bağlantı (link) özelliği verir.",
+                    "target='_blank' niteliği bağlantının yeni sekmede açılmasını sağlar.",
+                    "<img src='resim_yolu' alt='açıklama'> sayfaya görsel ekler.",
+                    "alt niteliği görsel yüklenemediğinde veya ekran okuyucular için açıklama sunar."
+                ],
+                exampleCode: "<a href=\"https://example.com\" target=\"_blank\">Siteyi Ziyaret Et</a>\n<br><br>\n<img src=\"https://placehold.co/240x80/06b6d4/0f172a?text=CODE+HTML\" alt=\"Code HTML Logosu\">"
+            },
+            {
+                id: "lists",
+                title: "4. Sıralı ve Sırasız Listeler",
+                icon: "fa-list-ul",
+                description: "Menüler, maddeler veya adım adım yönergeler oluşturmak için sırasız (<ul>) ve sıralı (<ol>) liste yapıları kullanılır.",
+                points: [
+                    "<ul> (Unordered List) madde işaretli (noktalı) liste oluşturur.",
+                    "<ol> (Ordered List) numaralı (1, 2, 3...) liste oluşturur.",
+                    "<li> (List Item) her bir liste elemanını tanımlamak için kullanılır.",
+                    "Liste elemanları mutlaka <ul> veya <ol> etiketlerinin içinde yer almalıdır."
+                ],
+                exampleCode: "<h3>Öğrenilecekler</h3>\n<ul>\n  <li>HTML Etiketleri</li>\n  <li>Web Yapısı</li>\n</ul>\n<ol>\n  <li>Kodu Yaz</li>\n  <li>Tarayıcıda Test Et</li>\n</ol>"
+            },
+            {
+                id: "forms_inputs",
+                title: "5. Formlar ve Kullanıcı Girişleri",
+                icon: "fa-keyboard",
+                description: "Kullanıcıdan ad, e-posta veya mesaj gibi veriler almak için <form>, <input> ve <button> etiketleri bir arada kullanılır.",
+                points: [
+                    "<form> etiketi tüm form elemanlarını bir arada tutan kapsayıcıdır.",
+                    "<input type='text'> tek satırlık metin giriş kutusu oluşturur.",
+                    "placeholder niteliği kutu boşken içinde görünen ipucu metnini belirler.",
+                    "<button type='submit'> form verilerini göndermek için buton oluşturur."
+                ],
+                exampleCode: "<form>\n  <input type=\"text\" placeholder=\"Adınızı yazın\">\n  <input type=\"email\" placeholder=\"E-posta adresiniz\">\n  <button type=\"submit\">Gönder</button>\n</form>"
+            },
+            {
+                id: "semantic_html",
+                title: "6. Semantik (Anlamsal) HTML5",
+                icon: "fa-cubes",
+                description: "Modern web sitelerinde sayfa bölümlerini daha anlamlı ve düzenli hale getirmek için <header>, <main> ve <footer> gibi semantik etiketler kullanılır.",
+                points: [
+                    "<header> sayfanın veya bölümün üst bilgi (başlık/menü) alanını tanımlar.",
+                    "<main> sayfanın asıl ana içeriğini barındırır.",
+                    "<footer> sayfanın en altındaki telif hakkı ve iletişim bilgisini içerir.",
+                    "Semantik etiketler hem arama motorları (SEO) hem erişilebilirlik için kritiktir."
+                ],
+                exampleCode: "<header>\n  <h2>Site Üst Bilgisi</h2>\n</header>\n<main>\n  <p>Ana sayfa içeriği burada yer alır.</p>\n</main>\n<footer>\n  <small>© 2026 CODE HTML</small>\n</footer>"
+            }
+        ];
+
+        const state = {
+            currentTopicIndex: 0,
+            mode: 'study',
+            completedTopics: new Set(),
+            currentQuestion: null,
+            selectedOptionIndex: null,
+            isAnsweredCorrectly: null,
+            attemptCountForTopic: 1,
+            isRetryAfterWrongAnswer: false
+        };
+
+        let questionBank = [];
+        let activeGeminiApiKey = DEFAULT_AI_GATEWAY_KEY;
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function escapeAttr(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/"/g, "&quot;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function initQuestionBank() {
+            try {
+                const raw = localStorage.getItem(STORAGE_QUESTION_BANK_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        questionBank = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {}
+            questionBank = [];
+        }
+
+        function saveQuestionBank() {
+            try {
+                localStorage.setItem(STORAGE_QUESTION_BANK_KEY, JSON.stringify(questionBank));
+            } catch (e) {}
+        }
+
+        function getActiveScreenId() {
+            const ids = ['screen-landing', 'screen-roadmap', 'screen-lesson', 'screen-exam', 'screen-admin', 'screen-playground'];
+            for (const id of ids) {
+                const el = document.getElementById(id);
+                if (el && !el.classList.contains('hidden')) return id;
+            }
+            return 'screen-landing';
+        }
+
+        function saveUserProgress(overrideScreenId = null) {
+            try {
+                const payload = {
+                    currentTopicIndex: state.currentTopicIndex,
+                    completedTopics: Array.from(state.completedTopics),
+                    activeScreen: overrideScreenId || getActiveScreenId(),
+                    playgroundCode: document.getElementById('playground-code-editor')?.value || "",
+                    examCode: document.getElementById('exam-code-editor')?.value || ""
+                };
+                localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function updateApiKeyStatusIndicator() {
+            const statusEl = document.getElementById('admin-apikey-status');
+            if (!statusEl) return;
+            if (activeGeminiApiKey && activeGeminiApiKey.trim()) {
+                statusEl.textContent = "Yönetici Anahtarı Aktif";
+                statusEl.className = "font-bold text-emerald-400";
+            } else {
+                statusEl.textContent = "Eksik! (Anahtar olmadan AI çalışmaz)";
+                statusEl.className = "font-bold text-rose-400";
+            }
+        }
+
+        function loadSavedApiKey() {
+            try {
+                const saved = localStorage.getItem(STORAGE_API_KEY);
+                if (saved !== null) {
+                    activeGeminiApiKey = saved.trim();
+                } else {
+                    activeGeminiApiKey = DEFAULT_AI_GATEWAY_KEY;
+                }
+            } catch (e) {
+                activeGeminiApiKey = DEFAULT_AI_GATEWAY_KEY;
+            }
+            updateApiKeyStatusIndicator();
+        }
+
+        async function callGeminiAPI(promptText, systemInstructionText = "") {
+            const apiKey = (activeGeminiApiKey || "").trim();
+            if (!apiKey) {
+                throw new Error("Bağlantı anahtarı tanımlı değil! Lütfen Yönetici Panelinden bağlantı anahtarı ekleyin.");
+            }
+            const url = `${GEMINI_ENDPOINT_BASE}${encodeURIComponent(apiKey)}`;
+            const requestBody = {
+                contents: [{ parts: [{ text: promptText }] }],
+                generationConfig: { temperature: 0.7 }
+            };
+            if (systemInstructionText) {
+                requestBody.systemInstruction = { parts: [{ text: systemInstructionText }] };
+            }
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(requestBody)
+                    });
+                    if (!response.ok) {
+                        let errMsg = `HTTP ${response.status}`;
+                        try {
+                            const errJson = await response.json();
+                            if (errJson?.error?.message) errMsg = errJson.error.message;
+                        } catch (e) {}
+                        throw new Error(errMsg);
+                    }
+                    const data = await response.json();
+                    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                    if (text) return text;
+                    throw new Error("Gemini AI boş yanıt döndürdü.");
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(r => setTimeout(r, delays[attempt]));
+                }
+            }
+        }
+
+        function parseJsonFromAIResponse(rawText) {
+            const cleaned = rawText.replace(/```json/gi, "").replace(/```/g, "").trim();
+            return JSON.parse(cleaned);
+        }
+
+        function showScreen(screenId) {
+            ['screen-landing', 'screen-roadmap', 'screen-lesson', 'screen-exam', 'screen-admin', 'screen-playground'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+
+            const header = document.getElementById('persistent-header');
+            if (screenId === 'screen-landing' || screenId === 'screen-admin') {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+            }
+
+            saveUserProgress(screenId);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToHome() {
+            showScreen('screen-landing');
+        }
+
+        function startLearning() {
+            renderRoadmap();
+            updateProgressUI();
+            showScreen('screen-roadmap');
+        }
+
+        function updateProgressUI() {
+            const total = CURRICULUM.length;
+            const done = state.completedTopics.size;
+            const pct = Math.round((done / total) * 100);
+            const bar = document.getElementById('header-progress-bar');
+            const text = document.getElementById('header-progress-text');
+            if (bar) bar.style.width = `${pct}%`;
+            if (text) text.textContent = `${done}/${total}`;
+            saveUserProgress();
+        }
+
+        function renderRoadmap() {
+            const listEl = document.getElementById('roadmap-list');
+            const modalListEl = document.getElementById('modal-roadmap-list');
+            if (listEl) listEl.innerHTML = '';
+            if (modalListEl) modalListEl.innerHTML = '';
+
+            CURRICULUM.forEach((topic, idx) => {
+                const isDone = state.completedTopics.has(idx);
+                const isCurrent = idx === state.currentTopicIndex;
+
+                let badgeHtml = '';
+                if (isDone) {
+                    badgeHtml = `<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"><i class="fa-solid fa-check mr-1"></i>Tamamlandı</span>`;
+                } else if (isCurrent) {
+                    badgeHtml = `<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Sıradaki Konu</span>`;
+                } else {
+                    badgeHtml = `<span class="text-xs font-mono px-2.5 py-1 rounded-md bg-gray-800 text-gray-400">Bekliyor</span>`;
+                }
+
+                const cardHtml = `
+                    <div onclick="jumpToTopic(${idx})" class="cursor-pointer group p-4 rounded-xl bg-[#0d1322] hover:bg-gray-900 border ${isDone ? 'border-emerald-500/40' : isCurrent ? 'border-cyan-500/50' : 'border-gray-800'} transition flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-gray-900 border border-gray-800 flex items-center justify-center text-cyan-400 group-hover:scale-105 transition-transform shrink-0 mt-0.5">
+                                <i class="fa-solid ${topic.icon}"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white group-hover:text-cyan-300 transition text-sm sm:text-base">${topic.title}</h3>
+                                <p class="text-xs text-gray-400 mt-1 line-clamp-2">${topic.description}</p>
+                            </div>
+                        </div>
+                        <div class="shrink-0">${badgeHtml}</div>
+                    </div>
+                `;
+
+                if (listEl) listEl.insertAdjacentHTML('beforeend', cardHtml);
+                if (modalListEl) modalListEl.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        function showCurriculumModal() {
+            renderRoadmap();
+            document.getElementById('curriculum-modal').classList.remove('hidden');
+        }
+
+        function closeCurriculumModal() {
+            document.getElementById('curriculum-modal').classList.add('hidden');
+        }
+
+        function jumpToTopic(index) {
+            closeCurriculumModal();
+            state.currentTopicIndex = index;
+            state.attemptCountForTopic = 1;
+            state.isRetryAfterWrongAnswer = false;
+            openStudyView();
+        }
+
+        function jumpToExamForTesting() {
+            closeCurriculumModal();
+            openFinalExam();
+        }
+
+        function beginFirstLesson() {
+            state.currentTopicIndex = 0;
+            state.attemptCountForTopic = 1;
+            state.isRetryAfterWrongAnswer = false;
+            openStudyView();
+        }
+
+        function openStudyView() {
+            const topic = CURRICULUM[state.currentTopicIndex];
+            state.mode = 'study';
+            showScreen('screen-lesson');
+
+            document.getElementById('lesson-badge').textContent = `ADIM ${state.currentTopicIndex + 1} / ${CURRICULUM.length}`;
+            const modeBadge = document.getElementById('mode-badge');
+            modeBadge.className = "px-3 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs font-bold";
+            modeBadge.innerHTML = `<i class="fa-solid fa-book-open mr-1"></i> KONU ANLATIMI`;
+
+            const retryBadge = document.getElementById('retry-warning-badge');
+            if (state.isRetryAfterWrongAnswer) {
+                retryBadge.classList.remove('hidden');
+            } else {
+                retryBadge.classList.add('hidden');
+            }
+
+            document.getElementById('study-title').textContent = topic.title;
+            document.getElementById('study-desc').textContent = topic.description;
+
+            const pointsEl = document.getElementById('study-points');
+            pointsEl.innerHTML = topic.points.map(pt => `
+                <div class="p-3.5 rounded-xl bg-[#0d1322] border border-gray-800/90 text-xs sm:text-sm text-gray-300 flex items-start gap-2.5">
+                    <i class="fa-solid fa-angle-right text-cyan-400 mt-1 shrink-0"></i>
+                    <span>${escapeHtml(pt)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('study-code').textContent = topic.exampleCode;
+            document.getElementById('study-preview-frame').srcdoc = `
+                <!DOCTYPE html><html><head><style>body{font-family:sans-serif;padding:12px;margin:0;color:#111827;}</style></head><body>${topic.exampleCode}</body></html>
+            `;
+
+            document.getElementById('view-study').classList.remove('hidden');
+            document.getElementById('view-quiz').classList.add('hidden');
+        }
+
+        function copyExampleCode() {
+            const code = document.getElementById('study-code').textContent;
+            const temp = document.createElement('textarea');
+            temp.value = code;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+        }
+
+        async function handleAdvanceFromStudy() {
+            const topic = CURRICULUM[state.currentTopicIndex];
+            state.mode = 'quiz';
+            state.selectedOptionIndex = null;
+            state.isAnsweredCorrectly = null;
+
+            const modeBadge = document.getElementById('mode-badge');
+            modeBadge.className = "px-3 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 font-mono text-xs font-bold";
+            modeBadge.innerHTML = `<i class="fa-solid fa-circle-question mr-1"></i> KONU TESTİ`;
+
+            document.getElementById('view-study').classList.add('hidden');
+            document.getElementById('view-quiz').classList.remove('hidden');
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-error-box').classList.add('hidden');
+            document.getElementById('btn-quiz-next').classList.add('hidden');
+            document.getElementById('btn-submit-answer').classList.remove('hidden');
+            document.getElementById('quiz-attempt-badge').textContent = `Deneme #${state.attemptCountForTopic}`;
+
+            const loadingEl = document.getElementById('quiz-loading');
+            const loadingTextEl = document.getElementById('quiz-loading-text');
+            const contentEl = document.getElementById('quiz-content');
+            const sourceLabel = document.getElementById('quiz-source-label');
+
+            loadingTextEl.textContent = state.isRetryAfterWrongAnswer
+                ? "Gemini AI'a mesaj gönderiliyor... Benzer soru hazırlanıp Yönetici Paneline kaydediliyor..."
+                : "Gemini AI'a mesaj gönderiliyor... Soru hazırlanıp Yönetici Paneline kaydediliyor...";
+            sourceLabel.textContent = state.isRetryAfterWrongAnswer
+                ? "Gemini AI Benzer Pekiştirme Sorusu"
+                : "Gemini AI Konu Sorusu";
+
+            loadingEl.classList.remove('hidden');
+            contentEl.classList.add('hidden');
+
+            try {
+                const previousQuestions = questionBank
+                    .filter(q => q.topicIndex === state.currentTopicIndex)
+                    .map(q => q.question);
+
+                const focusInstruction = (state.isRetryAfterWrongAnswer && state.currentQuestion)
+                    ? `Öğrenci bu konuyu tekrar okudu. Şimdi aynı konuyu ölçen, önceki soruya benzer ama farklı ifadelerle sorulmuş 4 şıklı yeni bir Türkçe HTML sorusu üret.\nÖnceki Soru: "${state.currentQuestion.question}"`
+                    : `Öğrenci bu konuyu az önce öğrendi. Konuyu pekiştiren, net ve öğretici 4 şıklı yeni bir Türkçe HTML sorusu üret.`;
+
+                const avoidClause = previousQuestions.length > 0
+                    ? `\nDaha önce sorulmuş şu soruları tekrarlama:\n- ${previousQuestions.join("\n- ")}`
+                    : "";
+
+                const prompt = `Konu Başlığı: ${topic.title}
+Konu Açıklaması: ${topic.description}
+Öğretilen Noktalar:
+- ${topic.points.join("\n- ")}
+Örnek Kod:
+${topic.exampleCode}
+
+${focusInstruction}${avoidClause}
+
+SADECE yukarıdaki müfredat sınırları içinde soru sor. SADECE şu JSON formatında yanıt ver:
+{"question":"Soru","code":"","options":["A","B","C","D"],"correctIndex":0,"explanation":"Açıklama"}`;
+
+                const aiRaw = await callGeminiAPI(prompt, "Sen uzman bir Türkçe HTML eğitmenisin. Sadece geçerli saf JSON döndür.");
+                const parsed = parseJsonFromAIResponse(aiRaw);
+
+                if (!parsed || !parsed.question || !Array.isArray(parsed.options) || parsed.options.length !== 4) {
+                    throw new Error("AI geçerli soru formatı üretemedi.");
+                }
+
+                const newQuestion = {
+                    uid: `ai_${topic.id}_${Date.now()}`,
+                    topicIndex: state.currentTopicIndex,
+                    topicTitle: topic.title,
+                    question: parsed.question,
+                    code: parsed.code || "",
+                    options: parsed.options,
+                    correctIndex: Number(parsed.correctIndex) || 0,
+                    explanation: parsed.explanation || "HTML etiket yapısını tekrar inceleyebilirsin.",
+                    source: state.isRetryAfterWrongAnswer ? "Gemini AI (Benzer Pekiştirme Sorusu)" : "Gemini AI (Konu Sorusu)"
+                };
+
+                questionBank.unshift(newQuestion);
+                saveQuestionBank();
+                renderAdminQuestions();
+
+                state.currentQuestion = questionBank[0];
+                loadingEl.classList.add('hidden');
+                contentEl.classList.remove('hidden');
+                renderQuizQuestion(state.currentQuestion);
+            } catch (err) {
+                loadingEl.classList.add('hidden');
+                contentEl.classList.add('hidden');
+                document.getElementById('quiz-error-detail').textContent =
+                    `Hata Detayı: ${err.message}. Lütfen Yönetici Panelinden geçerli bir bağlantı anahtarı eklendiğinden emin olun.`;
+                document.getElementById('quiz-error-box').classList.remove('hidden');
+            }
+        }
+
+        function renderQuizQuestion(q) {
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const codeEl = document.getElementById('quiz-code-snippet');
+            if (q.code && q.code.trim().length > 0) {
+                codeEl.textContent = q.code;
+                codeEl.classList.remove('hidden');
+            } else {
+                codeEl.classList.add('hidden');
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = q.options.map((opt, idx) => `
+                <button type="button" id="quiz-opt-${idx}" onclick="selectQuizOption(${idx})"
+                    class="w-full text-left p-4 rounded-xl bg-[#0d1322] hover:bg-gray-800/90 border border-gray-800 transition flex items-center gap-3.5 group cursor-pointer">
+                    <span class="w-8 h-8 rounded-lg bg-gray-900 border border-gray-700 group-hover:border-cyan-400 flex items-center justify-center font-mono text-xs font-bold text-cyan-400 shrink-0">
+                        ${letters[idx]}
+                    </span>
+                    <span class="font-mono text-xs sm:text-sm text-gray-200">${escapeHtml(opt)}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectQuizOption(idx) {
+            if (state.isAnsweredCorrectly !== null) return;
+            state.selectedOptionIndex = idx;
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`quiz-opt-${i}`);
+                if (!btn) continue;
+                if (i === idx) {
+                    btn.className = "w-full text-left p-4 rounded-xl bg-cyan-950/50 border-2 border-cyan-400 flex items-center gap-3.5 cursor-pointer";
+                } else {
+                    btn.className = "w-full text-left p-4 rounded-xl bg-[#0d1322] hover:bg-gray-800/90 border border-gray-800 transition flex items-center gap-3.5 cursor-pointer";
+                }
+            }
+        }
+
+        function submitQuizAnswer() {
+            const feedbackEl = document.getElementById('quiz-feedback');
+            if (state.selectedOptionIndex === null) {
+                feedbackEl.className = "mb-6 p-4 rounded-xl border border-amber-500/50 bg-amber-950/40 text-amber-200 text-sm";
+                feedbackEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2"></i>Lütfen ilerlemeden önce bir şık seçin.`;
+                feedbackEl.classList.remove('hidden');
+                return;
+            }
+
+            const q = state.currentQuestion;
+            const isCorrect = state.selectedOptionIndex === Number(q.correctIndex);
+            state.isAnsweredCorrectly = isCorrect;
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`quiz-opt-${i}`);
+                if (!btn) continue;
+                if (i === Number(q.correctIndex)) {
+                    btn.className = "w-full text-left p-4 rounded-xl bg-emerald-950/60 border-2 border-emerald-400 flex items-center gap-3.5";
+                } else if (i === state.selectedOptionIndex && !isCorrect) {
+                    btn.className = "w-full text-left p-4 rounded-xl bg-rose-950/60 border-2 border-rose-500 flex items-center gap-3.5";
+                }
+            }
+
+            document.getElementById('btn-submit-answer').classList.add('hidden');
+            const nextBtn = document.getElementById('btn-quiz-next');
+            const nextBtnText = document.getElementById('btn-quiz-next-text');
+            nextBtn.classList.remove('hidden');
+
+            if (isCorrect) {
+                state.completedTopics.add(state.currentTopicIndex);
+                updateProgressUI();
+                feedbackEl.className = "mb-6 p-4 rounded-xl border border-emerald-500/50 bg-emerald-950/40 text-emerald-200 text-sm sm:text-base";
+                feedbackEl.innerHTML = `
+                    <strong><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Tebrikler, Doğru Cevap!</strong><br>
+                    <span class="text-xs sm:text-sm text-emerald-100/90 mt-1 block">${escapeHtml(q.explanation)}</span>
+                `;
+                nextBtnText.textContent = state.currentTopicIndex < CURRICULUM.length - 1
+                    ? "Sonraki Konuya İlerle"
+                    : "Genel Sınava İlerle";
+            } else {
+                feedbackEl.className = "mb-6 p-4 rounded-xl border border-rose-500/50 bg-rose-950/40 text-rose-200 text-sm sm:text-base";
+                feedbackEl.innerHTML = `
+                    <strong><i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i>Yanlış Cevap!</strong><br>
+                    <span class="text-xs sm:text-sm text-rose-100/90 mt-1 block">Endişelenme! Şimdi konuyu tekrar açacağız, ardından Gemini AI sana benzer bir pekiştirme sorusu soracak.</span>
+                `;
+                nextBtnText.textContent = "Konuyu Tekrar Aç";
+            }
+
+            feedbackEl.classList.remove('hidden');
+        }
+
+        function handleAdvanceFromQuiz() {
+            if (state.isAnsweredCorrectly) {
+                if (state.currentTopicIndex < CURRICULUM.length - 1) {
+                    state.currentTopicIndex++;
+                    state.attemptCountForTopic = 1;
+                    state.isRetryAfterWrongAnswer = false;
+                    openStudyView();
+                } else {
+                    openFinalExam();
+                }
+            } else {
+                state.attemptCountForTopic++;
+                state.isRetryAfterWrongAnswer = true;
+                openStudyView();
+            }
+        }
+
+        function openFinalExam() {
+            showScreen('screen-exam');
+            document.getElementById('exam-ai-feedback').classList.add('hidden');
+            updateExamPreview();
+        }
+
+        function insertStarterTemplate() {
+            const editor = document.getElementById('exam-code-editor');
+            editor.value = `<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Kişisel Web Sitem</title>
+</head>
+<body>
+  <header>
+    <h1>Merhaba, Ben Web Geliştiriciyim</h1>
+  </header>
+  <main>
+    <h2>Hakkımda</h2>
+    <p>HTML öğrenerek kendi modern web sayfalarımı tasarlıyorum.</p>
+    <img src="https://placehold.co/300x120/06b6d4/0f172a?text=Portfolyo" alt="Portfolyo Görseli">
+    <br>
+    <a href="https://example.com" target="_blank">Projelerimi İncele</a>
+    <h2>Yeteneklerim</h2>
+    <ul>
+      <li>HTML5 Yapısı</li>
+      <li>Semantik Etiketler</li>
+    </ul>
+    <h2>İletişim</h2>
+    <form>
+      <input type="text" placeholder="Adınız">
+      <button type="submit">Gönder</button>
+    </form>
+  </main>
+  <footer>
+    <p>© 2026 Tüm Hakları Saklıdır.</p>
+  </footer>
+</body>
+</html>`;
+            updateExamPreview();
+        }
+
+        function updateExamPreview() {
+            const code = document.getElementById('exam-code-editor').value;
+            const iframe = document.getElementById('exam-preview-frame');
+            iframe.srcdoc = code || `<body style="font-family:sans-serif;color:#6b7280;padding:20px;">Sol taraftaki editöre HTML kodunuzu yazdığınızda canlı önizleme burada görünecektir...</body>`;
+            saveUserProgress();
+        }
+
+        async function verifyExamWithAI() {
+            const code = document.getElementById('exam-code-editor').value.trim();
+            const feedbackEl = document.getElementById('exam-ai-feedback');
+            const btn = document.getElementById('btn-verify-exam');
+
+            if (!code) {
+                feedbackEl.className = "mb-5 p-4 rounded-xl border border-amber-500/50 bg-amber-950/40 text-amber-200 text-sm";
+                feedbackEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-2"></i>Lütfen doğrulama yapmadan önce editöre HTML kodlarınızı yazın.`;
+                feedbackEl.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Gemini AI Kodu İnceliyor...</span>`;
+
+            try {
+                const prompt = `Öğrencinin Final Sınavı HTML Kodu:
+\`\`\`html
+${code}
+\`\`\`
+Kontrol Kriterleri: <h1>, <h2>, <p>, <a>, <img>, <ul>/<ol>+<li>, <form>+<input>+<button>, semantik etiket (<header>/<main>/<footer>). SADECE JSON döndür: {"passed":true,"feedback":"Türkçe değerlendirme"}`;
+                const aiText = await callGeminiAPI(prompt, "Sen Türkçe HTML eğitmenisin. Sadece saf JSON döndür.");
+                const result = parseJsonFromAIResponse(aiText);
+
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-robot"></i><span>Yapay Zeka ile Doğrula</span>`;
+
+                if (result && result.passed) {
+                    feedbackEl.className = "mb-5 p-5 rounded-xl border border-emerald-500/60 bg-emerald-950/50 text-emerald-200 text-sm sm:text-base";
+                    feedbackEl.innerHTML = `
+                        <div class="flex items-center gap-2 font-bold text-emerald-300 text-lg mb-1">
+                            <i class="fa-solid fa-award text-amber-300"></i>
+                            <span>Tebrikler! Genel Sınavı Başarıyla Geçtiniz!</span>
+                        </div>
+                        <p>${escapeHtml(result.feedback)}</p>
+                        <p class="text-xs font-mono text-cyan-300 mt-2"><i class="fa-solid fa-spinner fa-spin mr-1"></i>3 saniye içinde ana sayfaya yönlendiriliyorsunuz...</p>
+                    `;
+                    feedbackEl.classList.remove('hidden');
+                    setTimeout(() => returnToHome(), 3200);
+                } else {
+                    feedbackEl.className = "mb-5 p-5 rounded-xl border border-rose-500/60 bg-rose-950/50 text-rose-200 text-sm sm:text-base";
+                    feedbackEl.innerHTML = `
+                        <div class="font-bold text-rose-300 mb-1">
+                            <i class="fa-solid fa-circle-xmark mr-1.5"></i>Kodunuzda Eksikler Tespit Edildi
+                        </div>
+                        <p>${escapeHtml(result?.feedback || "Lütfen tüm gerekli etiketleri ekleyin.")}</p>
+                    `;
+                    feedbackEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-robot"></i><span>Yapay Zeka ile Doğrula</span>`;
+                feedbackEl.className = "mb-5 p-5 rounded-xl border border-rose-500/60 bg-rose-950/50 text-rose-200 text-sm sm:text-base";
+                feedbackEl.innerHTML = `
+                    <div class="font-bold text-rose-300 mb-1">
+                        <i class="fa-solid fa-circle-xmark mr-1.5"></i>Gemini AI Doğrulaması Başarısız
+                    </div>
+                    <p><code class="text-amber-300">${escapeHtml(err.message)}</code></p>
+                `;
+                feedbackEl.classList.remove('hidden');
+            }
+        }
+
+        // YÖNETİCİ PANELİ
+        function openAdminAuthModal() {
+            document.getElementById('admin-password-input').value = '';
+            document.getElementById('admin-auth-error').classList.add('hidden');
+            document.getElementById('admin-auth-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-password-input').focus(), 50);
+        }
+
+        function closeAdminAuthModal() {
+            document.getElementById('admin-auth-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPassword(event) {
+            event.preventDefault();
+            const inputVal = document.getElementById('admin-password-input').value.trim();
+            if (inputVal === ADMIN_PASSWORD) {
+                closeAdminAuthModal();
+                updateApiKeyStatusIndicator();
+                renderAdminQuestions();
+                showScreen('screen-admin');
+            } else {
+                document.getElementById('admin-auth-error').classList.remove('hidden');
+            }
+        }
+
+        function renderAdminQuestions() {
+            const container = document.getElementById('admin-questions-list');
+            if (!container) return;
+
+            if (questionBank.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 rounded-xl bg-[#0b0f19] border border-gray-800 text-center text-gray-400 font-mono text-sm">
+                        <i class="fa-solid fa-robot text-3xl text-cyan-400 mb-3 block"></i>
+                        Henüz Gemini AI tarafından üretilmiş soru bulunmuyor. Öğrenci eğitimde ilerledikçe AI soruları önce buraya kaydedilecektir.
+                    </div>
+                `;
+                return;
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            container.innerHTML = questionBank.map((q, qIdx) => `
+                <div class="p-5 rounded-xl bg-[#0b0f19] border border-gray-800 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800/80 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-bold">#${qIdx + 1}</span>
+                            <span class="font-bold text-white text-sm sm:text-base">${escapeHtml(q.topicTitle)}</span>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-purple-500/15 border border-purple-500/30 text-purple-300">${escapeHtml(q.source || 'AI')}</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-gray-400 mb-1">Soru Metni</label>
+                        <input type="text" id="admin-q-text-${qIdx}" value="${escapeAttr(q.question)}"
+                            class="w-full px-3.5 py-2 rounded-lg bg-gray-900 border border-gray-700 text-gray-200 text-xs sm:text-sm focus:border-cyan-400 focus:outline-none">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="flex items-center gap-2 p-2.5 rounded-lg bg-gray-900/90 border ${Number(q.correctIndex) === oIdx ? 'border-emerald-500/60' : 'border-gray-800'}">
+                                <input type="radio" name="correct_${qIdx}" value="${oIdx}" ${Number(q.correctIndex) === oIdx ? 'checked' : ''} class="accent-emerald-500 w-4 h-4 cursor-pointer">
+                                <span class="font-mono text-xs font-bold text-cyan-400">${letters[oIdx]})</span>
+                                <input type="text" id="admin-opt-${qIdx}-${oIdx}" value="${escapeAttr(opt)}"
+                                    class="w-full bg-transparent text-gray-200 font-mono text-xs focus:outline-none">
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                        <span class="text-xs font-mono text-emerald-400">Mevcut Doğru Cevap: <strong>${letters[Number(q.correctIndex)]} Şıkkı</strong></span>
+                        <button type="button" onclick="saveAdminQuestionEdit(${qIdx})"
+                            class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono text-xs font-bold transition cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk mr-1.5"></i>Değişiklikleri Kaydet
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function saveAdminQuestionEdit(qIdx) {
+            const item = questionBank[qIdx];
+            if (!item) return;
+            const qText = document.getElementById(`admin-q-text-${qIdx}`).value.trim();
+            if (qText) item.question = qText;
+            for (let i = 0; i < 4; i++) {
+                item.options[i] = document.getElementById(`admin-opt-${qIdx}-${i}`).value;
+            }
+            const checkedRadio = document.querySelector(`input[name="correct_${qIdx}"]:checked`);
+            if (checkedRadio) item.correctIndex = Number(checkedRadio.value);
+
+            saveQuestionBank();
+            renderAdminQuestions();
+
+            const toast = document.getElementById('admin-toast');
+            document.getElementById('admin-toast-text').innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>#${qIdx + 1} numaralı soru güncellendi!`;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3500);
+        }
+
+        function resetAdminQuestionsToDefault() {
+            try { localStorage.removeItem(STORAGE_QUESTION_BANK_KEY); } catch (e) {}
+            initQuestionBank();
+            renderAdminQuestions();
+        }
+
+        // API KEY YÖNETİMİ
+        function openApiKeyModal() {
+            const adminSection = document.getElementById('screen-admin');
+            if (!adminSection || adminSection.classList.contains('hidden')) {
+                openAdminAuthModal();
+                return;
+            }
+            const input = document.getElementById('gemini-apikey-input');
+            input.type = 'password';
+            document.getElementById('apikey-eye-icon').className = 'fa-solid fa-eye';
+            input.value = activeGeminiApiKey || '';
+            document.getElementById('apikey-status-msg').classList.add('hidden');
+            document.getElementById('apikey-modal').classList.remove('hidden');
+        }
+
+        function closeApiKeyModal() {
+            document.getElementById('apikey-modal').classList.add('hidden');
+        }
+
+        function toggleApiKeyVisibility() {
+            const input = document.getElementById('gemini-apikey-input');
+            const icon = document.getElementById('apikey-eye-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        async function saveUserApiKey(event) {
+            event.preventDefault();
+            const val = document.getElementById('gemini-apikey-input').value.trim();
+            const statusMsg = document.getElementById('apikey-status-msg');
+            const submitBtn = document.getElementById('btn-save-apikey');
+
+            if (!val) {
+                statusMsg.className = "p-3 rounded-xl bg-amber-950/40 border border-amber-500/50 text-amber-300 text-xs font-mono";
+                statusMsg.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Geçerli bir bağlantı anahtarı girin.`;
+                statusMsg.classList.remove('hidden');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Doğrulanıyor...</span>`;
+
+            try {
+                const res = await fetch(`${GEMINI_ENDPOINT_BASE}${encodeURIComponent(val)}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: "OK" }] }], generationConfig: { maxOutputTokens: 5 } })
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+                activeGeminiApiKey = val;
+                try { localStorage.setItem(STORAGE_API_KEY, val); } catch (e) {}
+                updateApiKeyStatusIndicator();
+
+                statusMsg.className = "p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/50 text-emerald-300 text-xs font-mono";
+                statusMsg.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i>Bağlantı anahtarı doğrulandı ve kaydedildi!`;
+                statusMsg.classList.remove('hidden');
+                setTimeout(() => closeApiKeyModal(), 1000);
+            } catch (err) {
+                statusMsg.className = "p-3 rounded-xl bg-rose-950/40 border border-rose-500/50 text-rose-300 text-xs font-mono";
+                statusMsg.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i>Geçersiz bağlantı anahtarı (${escapeHtml(err.message)})`;
+                statusMsg.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>Doğrula ve Kaydet</span>`;
+            }
+        }
+
+        function clearUserApiKey() {
+            activeGeminiApiKey = "";
+            document.getElementById('gemini-apikey-input').value = '';
+            try { localStorage.setItem(STORAGE_API_KEY, ""); } catch (e) {}
+            updateApiKeyStatusIndicator();
+        }
+
+        // KENDİN YAP BÖLÜMÜ
+        function renderEmptyBrowserPlaceholder() {
+            const iframe = document.getElementById('playground-preview-frame');
+            if (!iframe) return;
+            iframe.srcdoc = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><style>
+                body { margin: 0; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #0b0f19; font-family: monospace, sans-serif; text-align: center; user-select: none; padding: 16px; }
+                .main-msg { color: #94a3b8; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 10px; }
+                .brand { font-size: 26px; font-weight: 800; background: linear-gradient(90deg, #22d3ee, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.06em; }
+            </style></head><body>
+                <div class="main-msg">HTML KODUN BURADA GÖZÜKECEK</div>
+                <div class="brand">CODE HTML</div>
+            </body></html>`;
+        }
+
+        function openPlayground() {
+            showScreen('screen-playground');
+            const editor = document.getElementById('playground-code-editor');
+            const statusEl = document.getElementById('playground-ai-status');
+            if (statusEl) statusEl.classList.add('hidden');
+            if (!editor || !editor.value.trim()) {
+                renderEmptyBrowserPlaceholder();
+            } else {
+                runPlaygroundWithAI();
+            }
+        }
+
+        function handlePlaygroundInput() {
+            saveUserProgress('screen-playground');
+            const editor = document.getElementById('playground-code-editor');
+            if (!editor || !editor.value.trim()) {
+                const statusEl = document.getElementById('playground-ai-status');
+                if (statusEl) statusEl.classList.add('hidden');
+                renderEmptyBrowserPlaceholder();
+            }
+        }
+
+        function clearPlaygroundCode() {
+            const editor = document.getElementById('playground-code-editor');
+            if (editor) editor.value = "";
+            const statusEl = document.getElementById('playground-ai-status');
+            if (statusEl) statusEl.classList.add('hidden');
+            saveUserProgress('screen-playground');
+            renderEmptyBrowserPlaceholder();
+        }
+
+        async function runPlaygroundWithAI() {
+            const editor = document.getElementById('playground-code-editor');
+            const iframe = document.getElementById('playground-preview-frame');
+            const statusEl = document.getElementById('playground-ai-status');
+            const runBtn = document.getElementById('btn-run-playground');
+            if (!editor || !iframe || !statusEl) return;
+
+            const code = editor.value.trim();
+            saveUserProgress('screen-playground');
+
+            if (!code) {
+                statusEl.className = "p-3.5 rounded-xl border border-amber-500/50 bg-amber-950/40 text-amber-200 text-xs sm:text-sm font-mono";
+                statusEl.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Kod alanı boş. Çalıştırmak için yukarıya geçerli HTML kodları yazın.`;
+                statusEl.classList.remove('hidden');
+                renderEmptyBrowserPlaceholder();
+                return;
+            }
+
+            if (runBtn) {
+                runBtn.disabled = true;
+                runBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>AI Kontrol Ediyor...</span>`;
+            }
+            statusEl.className = "p-3.5 rounded-xl border border-cyan-500/40 bg-cyan-950/40 text-cyan-200 text-xs sm:text-sm font-mono";
+            statusEl.innerHTML = `<i class="fa-solid fa-robot mr-1.5"></i>Gemini AI HTML kodunuzun sözdizimini denetliyor...`;
+            statusEl.classList.remove('hidden');
+
+            try {
+                const prompt = `Kullanıcının HTML kodu:
+\`\`\`html
+${code}
+\`\`\`
+Bu kod tamamen geçerli ve sözdizimi hatasız gerçek bir HTML kodu mu? SADECE JSON döndür: {"valid":true,"message":"Kısa Türkçe açıklama"}`;
+                const aiRaw = await callGeminiAPI(prompt, "Sen titiz bir HTML kod denetleyicisisin. Sadece saf JSON döndür.");
+                const parsed = parseJsonFromAIResponse(aiRaw);
+
+                if (parsed && parsed.valid === true) {
+                    statusEl.className = "p-3.5 rounded-xl border border-emerald-500/50 bg-emerald-950/40 text-emerald-200 text-xs sm:text-sm font-mono";
+                    statusEl.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Kod Doğrulandı: ${escapeHtml(parsed.message || "Çalıştırıldı.")}`;
+                    iframe.srcdoc = code;
+                } else {
+                    statusEl.className = "p-3.5 rounded-xl border border-rose-500/50 bg-rose-950/40 text-rose-200 text-xs sm:text-sm font-mono";
+                    statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i>Kod Hatalı (Çalıştırılmadı): ${escapeHtml(parsed?.message || "HTML etiket hatası.")}`;
+                    renderEmptyBrowserPlaceholder();
+                }
+            } catch (err) {
+                statusEl.className = "p-3.5 rounded-xl border border-rose-500/50 bg-rose-950/40 text-rose-200 text-xs sm:text-sm font-mono";
+                statusEl.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i>AI Doğrulaması Yapılamadı: ${escapeHtml(err.message)}`;
+                renderEmptyBrowserPlaceholder();
+            } finally {
+                if (runBtn) {
+                    runBtn.disabled = false;
+                    runBtn.innerHTML = `<i class="fa-solid fa-play"></i><span>AI Doğrula ve Çalıştır</span>`;
+                }
+            }
+        }
+
+        // BAŞLANGIÇTA KALINAN YERİ YÜKLE
+        initQuestionBank();
+        loadSavedApiKey();
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const raw = localStorage.getItem(STORAGE_PROGRESS_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (!saved) return;
+
+                if (typeof saved.currentTopicIndex === 'number' && saved.currentTopicIndex >= 0 && saved.currentTopicIndex < CURRICULUM.length) {
+                    state.currentTopicIndex = saved.currentTopicIndex;
+                }
+                if (Array.isArray(saved.completedTopics)) {
+                    state.completedTopics = new Set(saved.completedTopics);
+                }
+
+                const pgEditor = document.getElementById('playground-code-editor');
+                if (pgEditor && typeof saved.playgroundCode === 'string') {
+                    pgEditor.value = saved.playgroundCode;
+                }
+
+                const examEditor = document.getElementById('exam-code-editor');
+                if (examEditor && typeof saved.examCode === 'string') {
+                    examEditor.value = saved.examCode;
+                }
+
+                updateProgressUI();
+
+                if (saved.activeScreen && saved.activeScreen !== 'screen-landing' && saved.activeScreen !== 'screen-admin') {
+                    if (saved.activeScreen === 'screen-roadmap') {
+                        renderRoadmap();
+                        showScreen('screen-roadmap');
+                    } else if (saved.activeScreen === 'screen-lesson') {
+                        openStudyView();
+                    } else if (saved.activeScreen === 'screen-exam') {
+                        openFinalExam();
+                    } else if (saved.activeScreen === 'screen-playground') {
+                        showScreen('screen-playground');
+                        if (!pgEditor || !pgEditor.value.trim()) {
+                            renderEmptyBrowserPlaceholder();
+                        } else {
+                            runPlaygroundWithAI();
+                        }
+                    }
+                }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
